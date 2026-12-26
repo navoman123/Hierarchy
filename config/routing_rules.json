@@ -1,0 +1,708 @@
+{
+  "version": 1,
+  "name": "hierarchy-v4-routing-rules",
+  "tiers": {
+    "tier1a": {
+      "targetModel": "opencode-go/muse-ember-1.1",
+      "fallbackTargetModel": "opencode-go/deepseek-v4.1-flash-1214",
+      "categories": ["trivial", "multimodal", "fanout", "mechanical", "creative_direction", "manual_override"]
+    },
+    "tier1b": {
+      "targetModel": "opencode-go/deepseek-v4.1-flash-1214",
+      "fallbackTargetModel": null,
+      "category": "deep_reasoning"
+    },
+    "tier2": {
+      "targetModels": ["antigravity/helium-high", "antigravity/gemini-4-neon"],
+      "forbiddenModel": "antigravity/helium-low",
+      "requiresApproval": true
+    }
+  },
+  "models": {
+    "ember": "opencode-go/muse-ember-1.1",
+    "deepseek": "opencode-go/deepseek-v4.1-flash-1214",
+    "antigravityHeliumHigh": "antigravity/helium-high",
+    "antigravityGeminiNeon": "antigravity/gemini-4-neon",
+    "antigravityForbidden": "antigravity/helium-low"
+  },
+  "quotaGuard": {
+    "rolling5hCap": 10,
+    "rolling7dCap": 40,
+    "cooldownMs": 1800000,
+    "failuresBeforeHeliumHigh": 2,
+    "failuresBeforeGeminiNeon": 3
+  },
+  "categoryHints": {
+    "trivial": "Plain Q&A, explanations, log-to-English translation, clarifying questions, memory lesson extraction, checklist status. No attachments and no engineering action.",
+    "multimodal": "Any image, video, PDF or audio attachment or visual/audio request. Native multimodal capability required.",
+    "fanout": "Parallel exploration, repo-wide searches, inventory sweeps, module header summaries.",
+    "mechanical": "Local, mechanical, single-file, boilerplate or template work. Fast cheap edits.",
+    "deep_reasoning": "Cross-package refactors, contracts, migrations, state machines, concurrency, accessibility, audits, infrastructure, complex shell/SQL, RFCs and incident work.",
+    "creative_direction": "Brainstorming, naming, product concepts, brand identity, taglines, moodboards and visual direction.",
+    "flagship_ui": "Greenfield flagship UI and premium motion polish. Auto-detected Tier 2 candidate; always requires approval.",
+    "escalation": "Repeated Tier 1 failures escalating to Antigravity Helium High or Gemini Neon. Always requires approval.",
+    "manual_override": "Explicit @ember, @deepseek, or @oracle routing token."
+  },
+  "multimodalKeywords": [
+    "screenshot",
+    "screen shot",
+    "broken layout",
+    "layout is broken",
+    "overflow",
+    "clipping",
+    "clipped",
+    "contrast",
+    "screen recording",
+    "screen capture",
+    "ui flicker",
+    "flicker",
+    "jank",
+    "mobile emulator",
+    "device emulator",
+    "vm error screenshot",
+    "figma",
+    "whiteboard",
+    "jsx from image",
+    "css from image",
+    "before-and-after visual regression",
+    "before and after visual regression",
+    "visual regression",
+    "scanned design spec",
+    "brand guide pdf",
+    "brand guide",
+    "charts",
+    "invoice pdf",
+    "invoice image",
+    "scanned invoice",
+    "architecture diagram",
+    "sequence diagram",
+    "transcribe",
+    "voice memo",
+    "meeting audio",
+    "audio recording",
+    "alt text",
+    "image caption",
+    "image captions",
+    "svg icons",
+    "svg icon",
+    "empty state illustration",
+    "empty-state illustration",
+    "wireframe",
+    "mockup"
+  ],
+  "creativeKeywords": [
+    "brainstorm",
+    "brainstorming",
+    "product names",
+    "product name",
+    "app names",
+    "brand names",
+    "brand name",
+    "name ideas",
+    "naming ideas",
+    "naming scheme",
+    "product naming",
+    "naming",
+    "tagline",
+    "taglines",
+    "slogan",
+    "slogans",
+    "moodboard",
+    "moodboards",
+    "mood board",
+    "brand identity",
+    "visual direction",
+    "creative direction",
+    "product concept",
+    "product concepts",
+    "brand concept",
+    "brand concepts",
+    "brand voice",
+    "brand palette",
+    "logo concepts",
+    "positioning statement"
+  ],
+  "flagshipUiKeywords": [
+    "greenfield flagship ui",
+    "greenfield flagship",
+    "flagship ui",
+    "flagship ux",
+    "flagship animations",
+    "flagship animation",
+    "flagship motion",
+    "flagship design",
+    "flagship visual",
+    "flagship experience",
+    "flagship frontend",
+    "flagship landing page",
+    "liquid glass",
+    "liquid-glass",
+    "glassmorphism",
+    "premium motion polish",
+    "premium motion",
+    "motion polish",
+    "cinematic motion",
+    "scroll-driven animation"
+  ],
+  "flagshipUiAwakenedKeywords": [
+    "awakened",
+    "neon",
+    "flagship",
+    "motion",
+    "liquid glass",
+    "liquid-glass",
+    "glassmorphism",
+    "greenfield",
+    "ui polish",
+    "visual polish",
+    "premium",
+    "animation",
+    "cinematic"
+  ],
+  "testCommandPatterns": [
+    "\\b(run|execute)\\b.{0,30}\\b(npm|pnpm|yarn|bun|pytest|cargo|go|make)\\s+(run\\s+)?(test|tests|build|lint|check|fmt)\\b",
+    "\\b(npm|pnpm|yarn|bun)\\s+(run\\s+)?(test|tests|build|lint|check|fmt)\\b",
+    "\\b(pytest|vitest|jest|cargo\\s+test|go\\s+test)\\b",
+    "\\bnpx\\s+(jest|vitest|tsc|eslint)\\b"
+  ],
+  "trivialExcludePatterns": [
+    "\\b(add|implement|fix|refactor|edit|modify|delete|remove|rename|migrate|debug|install|deploy|scaffold|configure|integrate)\\b",
+    "\\bwrite\\s+(a|an|the)?\\s*(function|component|file|script|test|tests|class|module|service|endpoint|route|api|patch|code)\\b",
+    "\\bbuild\\s+(a|an|the)\\s+(function|component|file|script|app|feature|endpoint|route|api|service|module)\\b",
+    "\\b(create|generate)\\s+(a|an|the)\\s+(function|component|file|script|test|class|module|service|endpoint|route|api|app|feature)\\b"
+  ],
+  "ruleGroups": {
+    "multimodal": [
+      {
+        "id": "multimodal.visual",
+        "patterns": [
+          "\\b(screenshot|screen shot|screen recording|screen capture|broken layout|layout (is )?broken|overflow|clipping|clipped|contrast|ui flicker|flicker|jank|mobile emulator|device emulator|vm error screenshot)\\b"
+        ]
+      },
+      {
+        "id": "multimodal.design-handoff",
+        "patterns": [
+          "\\b(figma|whiteboard|wireframe|mockup|jsx from (an )?image|css from (an )?image|before[- ]and[- ]after|visual regression|scanned design spec|brand guide( pdf)?)\\b"
+        ]
+      },
+      {
+        "id": "multimodal.data-viz",
+        "patterns": [
+          "\\b(charts?|architecture diagram|sequence diagram)\\b"
+        ]
+      },
+      {
+        "id": "multimodal.invoices",
+        "patterns": [
+          "\\b(scan|parse|extract|read|process|analy[sz]e|summari[sz]e|transcribe|upload)\\b.{0,40}\\binvoices?\\b",
+          "\\binvoices?\\s+(image|pdf|scan|photo|upload|attachment|file)\\b",
+          "\\b(these|those|the|my|attached|uploaded)\\s+invoices?\\b"
+        ]
+      },
+      {
+        "id": "multimodal.audio",
+        "patterns": [
+          "\\b(transcribe|transcription|voice memo|meeting audio|audio recording|audio file)\\b"
+        ]
+      },
+      {
+        "id": "multimodal.asset-requests",
+        "patterns": [
+          "\\b(alt text|image captions?|svg icons?|empty[- ]state illustration)\\b",
+          "\\b(generate|create|make|draw|design|render)\\b.{0,30}\\b(image|illustration|icon|logo|poster|banner|video|audio|pdf)\\b",
+          "\\bfrom\\s+(this\\s+|the\\s+|an?\\s+)(image|screenshot|photo|video|pdf|audio)\\b",
+          "\\b(jsx|css|component|markup)\\b.{0,15}\\bfrom\\s+(an?\\s+)?(image|screenshot|photo|design)\\b",
+          "\\b(summarize|describe|analy[sz]e|read|extract|review|inspect|transcribe)\\b.{0,40}\\b(this\\s+|the\\s+|these\\s+)?(pdf|video|audio|image|images|screenshots?|photos?)\\b"
+        ]
+      }
+    ],
+    "flagship_ui": [
+      {
+        "id": "flagship_ui.greenfield",
+        "keywords": [
+          "greenfield flagship ui",
+          "greenfield flagship",
+          "greenfield visual",
+          "greenfield ui"
+        ],
+        "patterns": [
+          "\\bgreenfield\\b.{0,50}\\b(flagship|ui|ux|visual|motion|animation|design system|landing page|frontend|interface)\\b"
+        ]
+      },
+      {
+        "id": "flagship_ui.flagship",
+        "keywords": [
+          "flagship ui",
+          "flagship ux",
+          "flagship animations",
+          "flagship animation",
+          "flagship motion",
+          "flagship design",
+          "flagship visual",
+          "flagship experience",
+          "flagship frontend",
+          "flagship landing page"
+        ],
+        "patterns": [
+          "\\bflagship\\b.{0,40}\\b(ui|ux|design|animations?|motion|frontend|landing page|interface|visual|experience|polish)\\b"
+        ]
+      },
+      {
+        "id": "flagship_ui.liquid-glass",
+        "keywords": ["liquid glass", "liquid-glass", "glassmorphism"]
+      },
+      {
+        "id": "flagship_ui.premium-motion",
+        "keywords": [
+          "premium motion polish",
+          "premium motion",
+          "motion polish",
+          "cinematic motion",
+          "scroll-driven animation"
+        ]
+      }
+    ],
+    "deep_reasoning": [
+      {
+        "id": "deep.cross_package_rename",
+        "patterns": [
+          "\\b(rename|renaming|rename symbol|refactor symbol)\\b.{0,100}\\b(across|throughout|all)\\b.{0,30}\\b(packages?|repos?|repositories|workspaces?|monorepo|codebase)\\b",
+          "\\b(cross[- ](package|repo|repository|workspace)|across\\s+(all\\s+)?(packages|repos?|repositories|workspaces|monorepo))\\b.{0,80}\\b(rename|renaming|symbol|refactor)\\b",
+          "\\brename\\b.{0,80}\\bcross[- ](package|repo|repository|workspace|boundar(y|ies))\\b",
+          "\\brename\\b.{0,100}\\b(re-?exports?|barrels?|dynamic imports?|mocks?)\\b",
+          "\\b(cross[- ](package|repo)|symbol)\\s+rename\\b"
+        ]
+      },
+      {
+        "id": "deep.api_contract_sweep",
+        "patterns": [
+          "\\b(full[- ]stack|end[- ]to[- ]end|api)\\s+(contract|contracts)\\b.{0,80}\\b(sweep|update|sync|alignment|audit)?\\b",
+          "\\bapi\\s+contract\\s+sweep\\b",
+          "\\b(api|full[- ]stack)\\b.{0,80}\\b(contract|contracts)\\b.{0,80}\\b(sweep|backend|frontend|openapi|generated types|handlers?)\\b",
+          "\\bsweep\\b.{0,60}\\b(api|endpoints?|handlers?|openapi|fetch calls?|contracts?)\\b",
+          "\\b(openapi|swagger|generated types?)\\b.{0,80}\\b(frontend|fetch|backend|handlers?|contract|sweep|update|sync)\\b",
+          "\\b(backend handlers?|backend routes?)\\b.{0,80}\\b(frontend fetch|generated types?|openapi|api contract)\\b"
+        ]
+      },
+      {
+        "id": "deep.module_split",
+        "patterns": [
+          "\\bsplit\\b.{0,120}\\b(god[- ]?(file|module|component|class)|into modules?|into smaller (files|modules)|modules?|files?)\\b",
+          "\\b(god[- ]?file|monolithic file|god[- ]?module|\\d{3,}[- ]line (file|module))\\b.{0,80}\\b(split|into modules|refactor)\\b",
+          "\\b(circular imports?|circular dependenc(y|ies)|init[- ]order|initialization order)\\b"
+        ]
+      },
+      {
+        "id": "deep.state_machine_rewrite",
+        "patterns": [
+          "\\b(state machine|reducer|redux|zustand|finite state)\\b.{0,60}\\b(rewrite|refactor|migrate|redesign|overhaul|rework)\\b",
+          "\\b(rewrite|refactor|migrate|redesign|overhaul|rework)\\b.{0,60}\\b(state machine|reducer)\\b"
+        ]
+      },
+      {
+        "id": "deep.db_migration",
+        "patterns": [
+          "\\b(schema|database|db)\\s+(migration|migrations|backfill|schema)\\b",
+          "\\bbackfill(s|ing|ed)?\\b",
+          "\\b(migration|migrations|backfill|index ordering|index order)\\b.{0,80}\\b(database|schema|table|column|index|backfill|sql)\\b",
+          "\\b(database|schema|table|column)\\b.{0,60}\\b(migration|migrations|backfill)\\b",
+          "\\bcomposite index\\b"
+        ]
+      },
+      {
+        "id": "deep.port_stateful",
+        "patterns": [
+          "\\bport(ing)?\\b.{0,80}\\b(stateful|subsystem|subsystems|state management|session|auth|engine|runtime|scheduler)\\b",
+          "\\bport\\s+the\\s+stateful\\b"
+        ]
+      },
+      {
+        "id": "deep.concurrency_reliability",
+        "patterns": [
+          "\\b(race condition|race conditions|data race|deadlock|deadlocks|livelock|flaky tests?|flaky spec|memory leaks?|heap snapshot|heap summar(y|ies)|git bisect|off[- ]by[- ]one|timezone bug|dst bug|daylight saving|minimal repro|minimal reproduction)\\b",
+          "\\b(test|tests|spec)\\s+(is|are|keeps?)\\s+flaky\\b"
+        ]
+      },
+      {
+        "id": "deep.accessibility_layout",
+        "patterns": [
+          "\\b(focus traps?|keyboard focus|keyboard navigation|keyboard accessibility|keyboard trap|screen reader|aria[- ](labels?|attributes?|roles?|live)|aria\\b|a11y)\\b",
+          "\\bcomplex\\s+(dependent\\s+)?form\\s+validation\\b",
+          "\\bdependent\\s+form\\s+validation\\b",
+          "\\b(cross[- ]field|multi[- ]field)\\s+validation\\b",
+          "\\bcss\\s+specificity\\b|\\bspecificity\\b",
+          "\\bz[- ]index\\b.{0,40}\\b(stacking|context|stack)\\b|\\bstacking context\\b"
+        ]
+      },
+      {
+        "id": "deep.code_archaeology_audit",
+        "patterns": [
+          "\\b(10|ten|\\d{2,})\\+?\\s*files?\\b.{0,50}\\b(trace|tracing|execution|audit|follow|flow|analysis)\\b",
+          "\\b(trace|tracing)\\b.{0,50}\\bexecution\\b.{0,40}\\b(files?|10\\+|ten)\\b",
+          "\\bexecution tracing\\b",
+          "\\btaint\\s+(audit|analysis|flow|sink|source)\\b",
+          "\\b(sql|shell)\\b.{0,40}\\b(taint|injection audit|security audit)\\b",
+          "\\bgit[- ]blame\\b",
+          "\\bwhy was this (workaround|code|line|hack) added\\b",
+          "\\bdead[- ]code\\s+(verification|audit|analysis)\\b",
+          "\\b(verify|audit|confirm)\\b.{0,40}\\bdead code\\b",
+          "\\bdead[- ]code\\b.{0,40}\\b(verif|audit|confirm|check|unused)\\b"
+        ]
+      },
+      {
+        "id": "deep.adversarial_integration_tests",
+        "patterns": [
+          "\\badversarial\\b.{0,30}\\b(tests?|edge cases?|inputs?)\\b",
+          "\\bedge[- ]case\\s+tests?\\b",
+          "\\breal[- ]?(db|database|postgres|postgresql|mysql|sqlite)\\b.{0,40}\\b(integration\\s+)?tests?\\b",
+          "\\bintegration\\s+tests?\\b.{0,40}\\b(real[- ]?(db|database|postgres)|database)\\b",
+          "\\bfalse[- ]green\\b",
+          "\\bauditing\\b.{0,40}\\b(false[- ]green|tests?)\\b",
+          "\\b(pre[- ]push|full git diff|whole git diff)\\b.{0,60}\\b(review|audit)\\b",
+          "\\b(review|audit)\\b.{0,50}\\bfull git diff\\b",
+          "\\bfull git diff pl?re[- ]push\\b"
+        ]
+      },
+      {
+        "id": "deep.sql_infra_scripts",
+        "patterns": [
+          "\\bwindow functions?\\b",
+          "\\bctes?\\b|\\bcommon table expressions?\\b|\\brecursive sql\\b",
+          "\\bcomplex sql\\b",
+          "\\b(iam|rbac|firewall|security groups?|network polic(y|ies))\\b",
+          "\\bterraform\\b",
+          "\\b(kubernetes|k8s)\\b",
+          "\\b(rollout|rolling update|canary deploy|blue[- ]green deploy)\\b",
+          "\\bset\\s+-euo\\s+pipefail\\b",
+          "\\bdestructive\\s+(shell\\s+)?script\\b",
+          "\\b(rewrite|rewriting)\\b.{0,40}\\bshell\\s+script\\b",
+          "\\bidempoten(t|cy)\\b.{0,40}\\b(retry|worker|job|pipeline|webhook|consumer|handler)\\b",
+          "\\bretry\\s+(logic|backoff|policy|with idempotency)\\b",
+          "\\bwebhook\\s+(ingestion|handler|delivery|processing)\\b",
+          "\\bwebhook\\b.{0,50}\\b(signature verification|idempotency|retry|dedup)\\b"
+        ]
+      },
+      {
+        "id": "deep.rfc_incident",
+        "patterns": [
+          "\\btechnical\\s+rfcs?\\b|\\bwrite\\s+(a|an)\\s+rfcs?\\b|\\brfcs?\\b.{0,40}\\b(design|architecture|proposal)\\b",
+          "\\bsubtle\\s+invariants?\\b|\\binvariants?\\b",
+          "\\bmulti[- ]turn\\s+debugging\\b|\\bdebugging\\s+summar(y|ies)\\b|\\bmulti[- ]turn\\b.{0,40}\\bdebug\\b",
+          "\\b3[- ]way\\s+(git\\s+)?merge\\b|\\bthree[- ]way\\s+merge\\b|\\bgit\\s+merge\\s+conflicts?\\b",
+          "\\bon[- ]call\\b|\\bincident\\s+runbooks?\\b|\\brunbook\\b"
+        ]
+      }
+    ],
+    "creative_direction": [
+      {
+        "id": "creative.brainstorm",
+        "keywords": ["brainstorm", "brainstorming", "ideation", "creative directions"]
+      },
+      {
+        "id": "creative.naming",
+        "keywords": [
+          "product names",
+          "product name",
+          "app names",
+          "brand names",
+          "brand name",
+          "name ideas",
+          "naming ideas",
+          "naming scheme",
+          "product naming",
+          "naming"
+        ],
+        "patterns": [
+          "\\b(product|app|brand|project|company|startup|feature)\\s+names?\\b",
+          "\\bname\\s+(this|the|our)\\b.{0,40}\\b(product|app|feature|brand|company|tool)\\b"
+        ]
+      },
+      {
+        "id": "creative.brand_visual",
+        "keywords": [
+          "tagline",
+          "taglines",
+          "slogan",
+          "slogans",
+          "moodboard",
+          "moodboards",
+          "mood board",
+          "brand identity",
+          "visual direction",
+          "creative direction",
+          "product concept",
+          "product concepts",
+          "brand concept",
+          "brand concepts",
+          "brand voice",
+          "brand palette",
+          "logo concepts",
+          "positioning statement"
+        ],
+        "patterns": [
+          "\\b(brand|visual|creative)\\s+(identity|direction|concepts?)\\b",
+          "\\bproduct\\s+(concepts?|positioning|vision)\\b",
+          "\\b(taglines?|slogans?|moodboards?|mood board)\\b"
+        ]
+      }
+    ],
+    "fanout": [
+      {
+        "id": "fanout.parallel_explore",
+        "patterns": [
+          "\\bparallel\\b.{0,40}\\b(explore|exploration|search|searches|subagents?|agents?|fan[- ]?out)\\b",
+          "\\bexplore\\s+subagents?\\b",
+          "\\bfan[- ]?out\\b",
+          "\\b(launch|spawn|run)\\b.{0,30}\\b(4|5|four|five)\\b.{0,30}\\b(agents?|subagents?|searches|explorations?)\\b"
+        ]
+      },
+      {
+        "id": "fanout.repo_searches",
+        "patterns": [
+          "\\b(4|5|four|five)(\\s*[-–—]\\s*(4|5|four|five))?\\s+(simultaneous|parallel)\\b.{0,40}\\bsearch(es)?\\b",
+          "\\b(4|5|four|five)\\s+(repo\\s+|repository\\s+)?search(es)?\\b",
+          "\\b(4|5|four|five)\\s*[-–—]\\s*(4|5|four|five)\\s+(repo\\s+|repository\\s+)?search(es)?\\b",
+          "\\bsimultaneous\\s+(repo\\s+)?searches\\b"
+        ]
+      },
+      {
+        "id": "fanout.config_flag_usages",
+        "patterns": [
+          "\\bfind\\b.{0,40}\\bconfig(uration)?\\s+flags?\\b.{0,40}\\b(usages?|uses?|references?)\\b",
+          "\\bconfig(uration)?\\s+flag\\s+usages?\\b"
+        ]
+      },
+      {
+        "id": "fanout.deprecated_inventory",
+        "patterns": [
+          "\\bdeprecated\\s+librar(y|ies|packages?|dependenc(y|ies))\\b",
+          "\\b(inventory|list|audit|survey)\\b.{0,40}\\bdeprecated\\b",
+          "\\bdeprecated\\b.{0,40}\\b(inventory|survey|list)\\b"
+        ]
+      },
+      {
+        "id": "fanout.module_headers",
+        "patterns": [
+          "\\bsummar(y|ize|ise|izing)\\b.{0,30}\\bmodule\\s+headers?\\b",
+          "\\bmodule\\s+headers?\\b.{0,30}\\bsummar(y|ize|ise|ies)\\b",
+          "\\bsummarize\\s+module\\s+headers\\b"
+        ]
+      }
+    ],
+    "mechanical": [
+      {
+        "id": "mechanical.crud_scaffold",
+        "patterns": [
+          "\\b(scaffold|generate|create|build|add)\\b.{0,50}\\bcrud\\b",
+          "\\bcrud\\b.{0,40}\\b(template|scaffold|resource|endpoints?|routes?)\\b"
+        ]
+      },
+      {
+        "id": "mechanical.schemas",
+        "patterns": [
+          "\\b(dto|dtos|zod|pydantic)\\b",
+          "\\b(define|add|create|write|update|generate)\\b.{0,30}\\b(dto|interface|interfaces|schema|schemas)\\b",
+          "\\b(interface|type|schema)\\s+(definitions?|stubs?)\\b"
+        ]
+      },
+      {
+        "id": "mechanical.simple_endpoint",
+        "patterns": [
+          "\\b(add|create|implement|write|wire up)\\b.{0,50}\\b(rest\\s+|http\\s+|api\\s+)?(endpoint|route handler|router handler|api route|crud route)\\b",
+          "\\badd\\s+(a\\s+)?rest\\s+endpoint\\b"
+        ]
+      },
+      {
+        "id": "mechanical.typo_docs",
+        "patterns": [
+          "\\bfix(es|ed)?\\s+(a\\s+|the\\s+|some\\s+)?typos?\\b",
+          "\\btypos?\\b.{0,40}\\b(readme|docs?|documentation|comment|comments|string|text|label)\\b",
+          "\\b(update|fix)\\s+(the\\s+)?(readme|docs?|documentation)\\b"
+        ]
+      },
+      {
+        "id": "mechanical.js_to_ts",
+        "patterns": [
+          "\\bjs\\s*(->|to)\\s*ts\\b",
+          "\\bjavascript\\s+to\\s+typescript\\b",
+          "\\bconvert\\b.{0,40}\\b(js|javascript)\\b.{0,30}\\b(ts|typescript)\\b",
+          "\\bfile[- ]by[- ]file\\b",
+          "\\btypescript\\s+migration\\b"
+        ]
+      },
+      {
+        "id": "mechanical.exports_imports",
+        "patterns": [
+          "\\bbarrel\\s+(exports?|files?|index)\\b|\\bbarrel\\b",
+          "\\bimport\\s+sorting\\b|\\bsort\\s+imports?\\b|\\bimports?\\s+sorting\\b"
+        ]
+      },
+      {
+        "id": "mechanical.css_tailwind_tweak",
+        "patterns": [
+          "\\bsingle[- ]component\\b.{0,40}\\b(css|tailwind|style|styling|class(es)?)\\b",
+          "\\btailwind\\b",
+          "\\b(css|style|styling)\\s+tweak\\b",
+          "\\btweak\\b.{0,30}\\b(css|tailwind|spacing|padding|margin|color|font size)\\b"
+        ]
+      },
+      {
+        "id": "mechanical.small_utility_port",
+        "patterns": [
+          "\\bport\\b.{0,40}\\b(pure\\s+)?(utility|helper)\\b",
+          "\\bport\\s+small\\s+pure\\b"
+        ]
+      },
+      {
+        "id": "mechanical.lint_fixes",
+        "patterns": [
+          "\\b(fix|resolve|clean\\s+up)\\b.{0,40}\\b(compiler|typescript|tsc|eslint|ruff|lint|type)\\s*(errors?|warnings?|issues?)?\\b",
+          "\\b(compiler|eslint|ruff|lint|tsc)\\s+(errors?|warnings?|issues?)\\b"
+        ]
+      },
+      {
+        "id": "mechanical.log_grouping",
+        "patterns": [
+          "\\b(group|grouping|dedupe|collate)\\b.{0,40}\\brepetitive\\s+logs?\\b",
+          "\\bgroup\\b.{0,30}\\blogs?\\b",
+          "\\brepetitive\\s+logs?\\b"
+        ]
+      },
+      {
+        "id": "mechanical.table_tests",
+        "patterns": [
+          "\\btable[- ]driven\\s+(unit\\s+)?tests?\\b",
+          "\\bunit\\s+tests?\\b.{0,40}\\btable[- ]driven\\b",
+          "\\b(write|add|generate)\\b.{0,40}\\bunit\\s+tests?\\b"
+        ]
+      },
+      {
+        "id": "mechanical.fixtures_snapshots",
+        "patterns": [
+          "\\b(update|create|generate|refresh)\\b.{0,40}\\b(snapshot|snapshots|fixture|fixtures)\\b",
+          "\\b(snapshot|fixture|fixtures)\\b.{0,40}\\b(json|update|generate|create|refresh)\\b"
+        ]
+      },
+      {
+        "id": "mechanical.getter_mapper_tests",
+        "patterns": [
+          "\\b(getter|getters|mapper|mappers)\\b.{0,40}\\btests?\\b",
+          "\\bgetter\\s+(and|&)\\s+mapper\\b"
+        ]
+      },
+      {
+        "id": "mechanical.mock_shapes",
+        "patterns": [
+          "\\b(update|fix|repair)\\b.{0,40}\\bbroken\\s+mock\\b",
+          "\\bmock\\s+shapes?\\b",
+          "\\b(mock|mocks)\\b.{0,40}\\b(broken|stale|shape|shapes)\\b"
+        ]
+      },
+      {
+        "id": "mechanical.data_reshape_script",
+        "patterns": [
+          "\\b(csv|json)\\b.{0,50}\\b(reshape|transform|convert|clean|normalize)\\b",
+          "\\b(reshape|transform|convert|clean|normalize)\\b.{0,50}\\b(csv|json)\\b",
+          "\\bone[- ]off\\b.{0,40}\\b(csv|json)\\b"
+        ]
+      },
+      {
+        "id": "mechanical.regex",
+        "patterns": [
+          "\\bregex\\b|\\bregexes\\b|\\bregular expressions?\\b"
+        ]
+      },
+      {
+        "id": "mechanical.container_build",
+        "patterns": [
+          "\\b(dockerfile|makefile|docker[- ]compose|docker compose)\\b"
+        ]
+      },
+      {
+        "id": "mechanical.config_formatting",
+        "patterns": [
+          "\\b(yaml|yml|toml|github actions?)\\b.{0,50}\\b(format|formatting|lint|indent|boilerplate|workflow)\\b",
+          "\\b(format|formatting|lint)\\b.{0,50}\\b(yaml|yml|toml|github actions?)\\b"
+        ]
+      },
+      {
+        "id": "mechanical.commit_pr_text",
+        "patterns": [
+          "\\bcommit\\s+message\\b",
+          "\\b(pr|pull request)\\s+description\\b"
+        ]
+      },
+      {
+        "id": "mechanical.docs_stubs",
+        "patterns": [
+          "\\b(jsdoc|docstrings?|docstring stubs?)\\b",
+          "\\badd\\s+docs?\\s+comments?\\b"
+        ]
+      },
+      {
+        "id": "mechanical.changelog",
+        "patterns": [
+          "\\bchangelog\\b"
+        ]
+      },
+      {
+        "id": "mechanical.locale_translations",
+        "patterns": [
+          "\\b(locale|i18n|translation|translations)\\b.{0,40}\\b(json|strings?|files?|keys?)\\b",
+          "\\blocale\\s+json\\b"
+        ]
+      },
+      {
+        "id": "mechanical.cli_copy",
+        "patterns": [
+          "\\bcli\\s+(prompt|copy|text|message|wording|help text)\\b"
+        ]
+      }
+    ],
+    "trivial": [
+      {
+        "id": "trivial.qa_question",
+        "patterns": [
+          "^\\s*(what|who|which|when|where)\\s+(is|are|was|were|does|do|did|means?)\\b",
+          "^\\s*(why|how)\\s+(is|are|does|do|did|can|could|should|would)\\b",
+          "\\bwhat\\s+is\\s+a\\s+[a-z0-9_-]+\\??\\s*$"
+        ]
+      },
+      {
+        "id": "trivial.explanation",
+        "patterns": [
+          "^\\s*(explain|describe|define|clarify)\\s+(how|what|why|the difference between|the concept of|[a-z0-9_-]+\\s+(works?|means?|is|are))\\b",
+          "^\\s*(explain|describe)\\s+(this|the)\\s+(code|error|stack\\s*trace|snippet|function)\\b"
+        ]
+      },
+      {
+        "id": "trivial.translate_to_english",
+        "patterns": [
+          "\\btranslate\\b.{0,90}\\b(to|into)\\s+(plain\\s+)?english\\b",
+          "\\btranslate\\s+(this|the|raw)\\s+(log|logs|diff|tool log|stack trace)\\b"
+        ]
+      },
+      {
+        "id": "trivial.clarifying_questions",
+        "patterns": [
+          "\\b(generate|write|ask|suggest|create|draft)\\b.{0,40}\\bclarifying\\s+questions?\\b"
+        ]
+      },
+      {
+        "id": "trivial.memory_lessons",
+        "patterns": [
+          "\\b(extract|summarize|save|distill)\\b.{0,50}\\b(memory\\s+)?lessons?\\b",
+          "\\blessons?\\s+from\\s+this\\s+session\\b",
+          "\\bpost[- ]session\\s+memory\\b"
+        ]
+      },
+      {
+        "id": "trivial.checklist_status",
+        "patterns": [
+          "\\b(update|show|check|summarize)\\b.{0,30}\\bchecklist\\s+(status|progress|state)\\b",
+          "\\bchecklist\\s+(status|update)\\b"
+        ]
+      }
+    ]
+  }
+}

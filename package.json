@@ -1,0 +1,25 @@
+{
+  "name": "hierarchy-v4-frame",
+  "version": "4.0.0",
+  "license": "MIT",
+  "private": true,
+  "description": "Hierarchy v4 - lightweight MCP-first monitor, swarm engine, and local Git memory for Antigravity.",
+  "type": "module",
+  "main": "server/index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test tests/*.test.js",
+    "test:unit": "node --test tests/unit_*.test.js",
+    "test:e2e": "node --test tests/e2e_integration.test.js",
+    "mcp": "node server/mcp/hierarchy_mcp.js",
+    "doctor": "node scripts/doctor.js",
+    "build:app": "bash macos/build_app.sh",
+    "build:dmg": "bash macos/package_dmg.sh"
+  },
+  "dependencies": {
+    "@opencode-ai/sdk": "1.19.6"
+  }
+}

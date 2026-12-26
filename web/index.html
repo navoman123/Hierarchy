@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hierarchy Monitor</title>
+  <link rel="icon" href="data:,">
+  <script>
+    try {
+      const saved = localStorage.getItem('hierarchy.theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.dataset.theme = saved;
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/styles/ui_tokens.css">
+  <link rel="stylesheet" href="/styles/frame.css">
+</head>
+<body data-state="idle">
+  <header data-slot="topbar">
+    <div class="topbar-left">
+      <div data-slot="brand">Hierarchy</div>
+
+      <div data-slot="project-switcher">
+        <button type="button" data-slot="project-pill" aria-haspopup="true" aria-expanded="false">
+          <span class="pill-muted">Project:</span>
+          <span data-slot="project-active-name">Loading…</span>
+          <span class="pill-caret" aria-hidden="true">▾</span>
+        </button>
+
+        <div data-slot="project-popover" hidden>
+          <button type="button" data-slot="project-link-folder" class="btn-secondary btn-block">+ Link Folder…</button>
+          <div data-slot="project-list" role="list" aria-label="Registered projects"></div>
+          <label class="visually-hidden" for="project-select">Active project</label>
+          <select id="project-select" data-slot="project-select" class="visually-hidden" aria-label="Active project"></select>
+          <form data-slot="project-form" id="project-form">
+            <select id="project-mode" data-slot="project-mode" aria-label="Link or create project">
+              <option value="link">Link existing folder</option>
+              <option value="create">Create new project</option>
+            </select>
+            <input id="project-name" data-slot="project-name" type="text" placeholder="Project name" autocomplete="off" hidden>
+            <input id="project-path" data-slot="project-path" type="text" placeholder="/path/to/project" autocomplete="off">
+            <button type="submit" data-slot="project-submit" class="btn-primary btn-block">Add project</button>
+          </form>
+          <span data-slot="project-error" role="alert" hidden></span>
+        </div>
+      </div>
+
+      <button type="button" data-slot="git-branch-pill" hidden aria-label="Git branch status" title="Click to refresh Git status">
+        <span data-slot="git-branch-name">…</span>
+        <span data-slot="git-dirty-dot" hidden aria-label="Uncommitted changes"></span>
+      </button>
+    </div>
+
+    <div class="topbar-center">
+      <div data-slot="status-pill" data-status="idle" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span data-slot="status-pill-text">Idle</span>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <span data-slot="connection-state" data-state="connecting" title="Server stream: connecting" aria-label="Server stream status"></span>
+
+      <button type="button" data-slot="stop-button" title="Stop active swarm (Shift-click for emergency kill)">
+        <span class="stop-square" aria-hidden="true"></span>
+        <span>Stop</span>
+      </button>
+
+      <button type="button" data-slot="theme-toggle" title="Switch theme" aria-label="Toggle dark or light theme">☾</button>
+
+      <button type="button" data-slot="settings-button" data-status="loading" aria-label="Settings, Harnesses, and MCPs">
+        <span data-slot="settings-button-dot" class="settings-dot" aria-hidden="true"></span>
+        <span>Settings</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <main data-slot="monitor-stage" id="stage" data-state="idle">
+      <section data-slot="connections-strip" aria-label="Connected harnesses and engines"></section>
+
+      <div data-slot="mcp-warning-banner" role="alert" hidden>
+        <span data-slot="mcp-warning-text">MCP not connected! Hierarchy is not configured in Antigravity yet.</span>
+        <button type="button" data-slot="mcp-warning-action">Open Settings</button>
+      </div>
+
+      <div data-slot="error-banner" role="alert" hidden>
+        <span data-slot="error-text"></span>
+        <button type="button" data-slot="error-dismiss" aria-label="Dismiss error">×</button>
+      </div>
+      <div data-slot="notice" aria-live="polite" hidden></div>
+
+      <div data-slot="monitor-graph" class="monitor-graph-host" aria-label="Hierarchy delegation graph"></div>
+    </main>
+
+    <aside data-slot="hud-panel" aria-label="Workers, diffs, stats and memory">
+      <div class="hud-tabs" role="tablist" aria-label="Inspector views" data-slot="hud-tabs">
+        <button type="button" data-slot="tab-checklist" role="tab" aria-selected="true" data-active="true">Live</button>
+        <button type="button" data-slot="tab-diffs" role="tab" aria-selected="false" data-active="false">Diffs</button>
+        <button type="button" data-slot="tab-usage" role="tab" aria-selected="false" data-active="false">Usage</button>
+      </div>
+
+      <section data-slot="hero-card" aria-label="Active worker summary">
+        <div class="hero-top">
+          <div data-slot="hero-headline">0 Active Workers</div>
+          <span data-slot="hero-sub" class="hero-sub">Ready for MCP</span>
+        </div>
+        <div class="hero-counts">
+          <span class="hero-count-item">
+            <span class="dot-blue" aria-hidden="true"></span>
+            <span data-slot="hero-deepseek-count">0 DeepSeek</span>
+          </span>
+          <span class="hero-count-item">
+            <span class="dot-red" aria-hidden="true"></span>
+            <span data-slot="hero-ember-count">0 Ember</span>
+          </span>
+        </div>
+      </section>
+
+      <section data-slot="panel-checklist" role="tabpanel" aria-label="Live workers">
+        <h2 class="hud-section-title">LIVE WORKERS</h2>
+        <ul data-slot="checklist-list" aria-label="Active worker tasks"></ul>
+        <p data-slot="checklist-empty">Idle. When Antigravity offloads bounded tasks via MCP, DeepSeek and Ember workers appear here while Antigravity grades the results.</p>
+      </section>
+
+      <section data-slot="panel-diffs" role="tabpanel" aria-label="Diffs and timeline" hidden>
+        <div class="diffs-header">
+          <h2 class="hud-section-title">DIFFS &amp; TIMELINE</h2>
+          <button type="button" data-slot="rollback-button" disabled>Rollback</button>
+        </div>
+        <p data-slot="diff-summary" hidden></p>
+        <div data-slot="diff-viewer" hidden aria-label="Syntax highlighted diff"></div>
+        <p data-slot="diff-empty">No file diffs captured yet.</p>
+        <div data-slot="timeline" aria-label="Run timeline"></div>
+      </section>
+
+      <section data-slot="panel-usage" role="tabpanel" aria-label="Detailed worker stats" hidden>
+        <div data-slot="usage-content"></div>
+      </section>
+
+      <button type="button" data-slot="mina-footer" aria-label="Open Mina Memory and Auto-Dream">
+        <span class="mina-dot" aria-hidden="true"></span>
+        <span data-slot="mina-footer-text">Mina · Local Git (0 LLM)</span>
+      </button>
+    </aside>
+  </div>
+
+  <!-- Mina Memory & Auto-Dream Modal -->
+  <div data-slot="memory-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Mina Memory and Auto-Dream" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">Mina · Memory &amp; Auto-Dream</h2>
+          <p class="modal-subtitle">Runs locally via Node + Git (0 LLM) about every 5 min idle. Antigravity handles semantic cleanup — no OpenRouter key needed.</p>
+        </div>
+        <button type="button" class="modal-close" data-slot="memory-modal-close" aria-label="Close memory inspector">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="memory-toolbar">
+          <div data-slot="memory-files" aria-label="Memory files"></div>
+          <div class="memory-actions">
+            <button type="button" class="btn-secondary" data-slot="dream-now">Run Now</button>
+            <button type="button" class="btn-secondary" data-slot="memory-refresh">Refresh</button>
+          </div>
+        </div>
+        <p data-slot="memory-error" class="form-status is-err" role="alert" hidden></p>
+        <p data-slot="dream-status" class="form-status" aria-live="polite" hidden></p>
+        <div class="memory-meta-row">
+          <span data-slot="memory-current-path" class="memory-path-label">MEMORY.md</span>
+          <div data-slot="wiki-links" class="wiki-links" aria-label="Linked notes"></div>
+        </div>
+        <pre data-slot="memory-content"></pre>
+        <h3 class="hud-section-title">RECENT DREAMS</h3>
+        <div data-slot="dream-list" class="dream-list" aria-label="Recent dreams"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unified Settings Modal (Harnesses | MCPs & Bridge | Engine & Data) -->
+  <div data-slot="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Hierarchy Settings" hidden>
+    <div class="modal-dialog modal-dialog-wide">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">Settings</h2>
+          <p class="modal-subtitle">Pair harnesses, manage OpenCode MCP servers, tune concurrency, and import projects.</p>
+        </div>
+        <button type="button" class="modal-close" data-slot="settings-modal-close" aria-label="Close settings">×</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist" aria-label="Settings sections">
+        <button type="button" class="modal-tab" data-slot="settings-tab-harnesses" data-tab="harnesses" role="tab" aria-selected="true" data-active="true">Harnesses</button>
+        <button type="button" class="modal-tab" data-slot="settings-tab-mcps" data-tab="mcps" role="tab" aria-selected="false" data-active="false">MCPs &amp; Bridge</button>
+        <button type="button" class="modal-tab" data-slot="settings-tab-engine" data-tab="engine" role="tab" aria-selected="false" data-active="false">Engine &amp; Data</button>
+      </div>
+
+      <div class="modal-body">
+        <div data-slot="settings-panel-harnesses" role="tabpanel" aria-label="Harnesses and 1-click pairing"></div>
+        <div data-slot="settings-panel-mcps" role="tabpanel" aria-label="OpenCode MCP servers and bridge" hidden></div>
+        <div data-slot="settings-panel-engine" role="tabpanel" aria-label="Engine, preferences, keys and data import" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

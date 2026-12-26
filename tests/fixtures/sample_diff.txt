@@ -1,0 +1,15 @@
+diff --git a/src/widget.js b/src/widget.js
+--- a/src/widget.js
++++ b/src/widget.js
+@@ -1,3 +1,4 @@
+ const name = "old";
+-const unused = true;
++const label = "new";
++const enabled = true;
+ module.exports = { name };
+diff --git a/src/extra.js b/src/extra.js
+--- /dev/null
++++ b/src/extra.js
+@@ -0,0 +1,2 @@
++export const extra = 1;
++export const other = 2;

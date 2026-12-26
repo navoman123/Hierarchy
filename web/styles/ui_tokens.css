@@ -1,0 +1,231 @@
+/*
+ * Hierarchy Monitor — Matte Carbon Design System Tokens.
+ *
+ * High-contrast neutral dark mode (default) + crisp light mode counterpart.
+ * Pure CSS custom properties; zero GPU-heavy blur/backdrop stacks.
+ * Single canonical glossary: Antigravity, OpenCode, DeepSeek, Ember, Mina.
+ */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* ---------- Matte Carbon Dark Surfaces ---------- */
+  --bg-canvas: #0b0c0e;
+  --bg-chrome: #101215;
+  --bg-surface: #14161a;
+  --bg-elevated: #1a1d23;
+  --bg-recessed: #0e1013;
+  --bg-hover: #1f232a;
+  --bg-active: #262b34;
+  --bg-popover: #171a20;
+  --bg-modal: #14161a;
+  --bg-modal-backdrop: rgba(4, 5, 8, 0.72);
+  --bg-toast: #1c2027;
+
+  /* ---------- Crisp 1px Hairlines ---------- */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-hairline: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-bright: rgba(255, 255, 255, 0.24);
+
+  /* ---------- Typography Colors ---------- */
+  --text-primary: #f2f4f8;
+  --text-secondary: #bcc3cf;
+  --text-muted: #848d9b;
+  --text-faint: #636c7a;
+  --text-inverse: #0b0c0e;
+
+  /* ---------- Primary & Neutral Buttons ---------- */
+  --btn-neutral-bg: rgba(255, 255, 255, 0.05);
+  --btn-neutral-hover: rgba(255, 255, 255, 0.10);
+  --btn-neutral-border: rgba(255, 255, 255, 0.12);
+  --btn-primary-bg: #f2f4f8;
+  --btn-primary-hover: #ffffff;
+  --btn-primary-text: #0b0c0e;
+  --btn-primary-border: rgba(255, 255, 255, 0.2);
+
+  /* ---------- Restrained Semantic Accents ---------- */
+  /* DeepSeek — Cobalt Blue */
+  --accent-blue: #60a5fa;
+  --accent-blue-soft: rgba(96, 165, 250, 0.14);
+  --accent-blue-border: rgba(96, 165, 250, 0.34);
+  --accent-blue-text: #93c5fd;
+
+  /* Ember — Warm Coral */
+  --accent-red: #f87171;
+  --accent-red-soft: rgba(248, 113, 113, 0.14);
+  --accent-red-border: rgba(248, 113, 113, 0.34);
+  --accent-red-text: #fca5a5;
+
+  /* Connected / Clean Pass — Emerald */
+  --accent-emerald: #34d399;
+  --accent-emerald-soft: rgba(52, 211, 153, 0.12);
+  --accent-emerald-border: rgba(52, 211, 153, 0.32);
+  --accent-emerald-text: #6ee7b7;
+
+  /* Stale / Warning — Amber */
+  --accent-amber: #fbbf24;
+  --accent-amber-soft: rgba(251, 191, 36, 0.12);
+  --accent-amber-border: rgba(251, 191, 36, 0.32);
+  --accent-amber-text: #fcd34d;
+
+  /* Mina — Soft Lavender */
+  --accent-lavender: #b794f4;
+  --accent-lavender-soft: rgba(183, 148, 244, 0.12);
+  --accent-lavender-border: rgba(183, 148, 244, 0.30);
+  --accent-lavender-text: #d6bcfa;
+
+  /* Stop / Danger */
+  --btn-stop-bg: rgba(220, 68, 70, 0.16);
+  --btn-stop-hover: rgba(220, 68, 70, 0.26);
+  --btn-stop-border: rgba(248, 113, 113, 0.36);
+  --btn-stop-text: #fca5a5;
+  --btn-stop-square: #f87171;
+
+  --error-bg: rgba(127, 29, 29, 0.50);
+  --error-border: rgba(248, 113, 113, 0.42);
+  --error-text: #fee2e2;
+
+  /* ---------- Diff Syntax Tokens ---------- */
+  --diff-bg: #0e1013;
+  --diff-add-bg: rgba(52, 211, 153, 0.12);
+  --diff-add-fg: #6ee7b7;
+  --diff-del-bg: rgba(248, 113, 113, 0.12);
+  --diff-del-fg: #fca5a5;
+  --diff-hunk-bg: rgba(96, 165, 250, 0.12);
+  --diff-hunk-fg: #93c5fd;
+  --diff-meta-fg: #848d9b;
+
+  /* ---------- Shadows ---------- */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.36);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.48);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.62);
+
+  /* ---------- Scrollbars ---------- */
+  --scrollbar-thumb: rgba(255, 255, 255, 0.14);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.24);
+
+  /* ---------- Radii ---------- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+
+  /* ---------- Spacing ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+
+  /* ---------- Typography ---------- */
+  --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-family-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --font-size-2xs: 11px;
+  --font-size-xs: 12px;
+  --font-size-sm: 13px;
+  --font-size-base: 14px;
+  --font-size-lg: 15px;
+
+  /* ---------- Layout Metrics ---------- */
+  --topbar-height: 48px;
+  --topbar-traffic-inset: 78px;
+  --hud-width: 332px;
+  --control-height-sm: 28px;
+  --control-height-md: 32px;
+
+  /* ---------- Z-Index Layers ---------- */
+  --z-topbar: 40;
+  --z-popover: 50;
+  --z-notice: 60;
+  --z-modal: 80;
+}
+
+/* ---------- Matte Carbon Light Theme ---------- */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-canvas: #f4f5f7;
+  --bg-chrome: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f8f9fb;
+  --bg-recessed: #eef0f4;
+  --bg-hover: #eceff3;
+  --bg-active: #e2e6ec;
+  --bg-popover: #ffffff;
+  --bg-modal: #ffffff;
+  --bg-modal-backdrop: rgba(15, 23, 42, 0.36);
+  --bg-toast: #181a1f;
+
+  --border-subtle: rgba(15, 23, 42, 0.06);
+  --border-hairline: rgba(15, 23, 42, 0.11);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --border-bright: rgba(15, 23, 42, 0.26);
+
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-muted: #5b6472;
+  --text-faint: #7b8494;
+  --text-inverse: #ffffff;
+
+  --btn-neutral-bg: #f3f4f6;
+  --btn-neutral-hover: #e5e7eb;
+  --btn-neutral-border: rgba(15, 23, 42, 0.14);
+  --btn-primary-bg: #111827;
+  --btn-primary-hover: #1f2937;
+  --btn-primary-text: #ffffff;
+  --btn-primary-border: #111827;
+
+  --accent-blue: #2563eb;
+  --accent-blue-soft: rgba(37, 99, 235, 0.10);
+  --accent-blue-border: rgba(37, 99, 235, 0.28);
+  --accent-blue-text: #1d4ed8;
+
+  --accent-red: #dc2626;
+  --accent-red-soft: rgba(220, 38, 38, 0.09);
+  --accent-red-border: rgba(220, 38, 38, 0.26);
+  --accent-red-text: #b91c1c;
+
+  --accent-emerald: #059669;
+  --accent-emerald-soft: rgba(5, 150, 105, 0.09);
+  --accent-emerald-border: rgba(5, 150, 105, 0.28);
+  --accent-emerald-text: #047857;
+
+  --accent-amber: #d97706;
+  --accent-amber-soft: rgba(217, 119, 6, 0.10);
+  --accent-amber-border: rgba(217, 119, 6, 0.28);
+  --accent-amber-text: #b45309;
+
+  --accent-lavender: #7c3aed;
+  --accent-lavender-soft: rgba(124, 58, 237, 0.08);
+  --accent-lavender-border: rgba(124, 58, 237, 0.26);
+  --accent-lavender-text: #6d28d9;
+
+  --btn-stop-bg: rgba(220, 38, 38, 0.08);
+  --btn-stop-hover: rgba(220, 38, 38, 0.15);
+  --btn-stop-border: rgba(220, 38, 38, 0.30);
+  --btn-stop-text: #b91c1c;
+  --btn-stop-square: #dc2626;
+
+  --error-bg: #fef2f2;
+  --error-border: rgba(220, 38, 38, 0.35);
+  --error-text: #991b1b;
+
+  --diff-bg: #f8f9fb;
+  --diff-add-bg: rgba(16, 185, 129, 0.12);
+  --diff-add-fg: #065f46;
+  --diff-del-bg: rgba(239, 68, 68, 0.11);
+  --diff-del-fg: #991b1b;
+  --diff-hunk-bg: rgba(37, 99, 235, 0.10);
+  --diff-hunk-fg: #1d4ed8;
+  --diff-meta-fg: #6b7280;
+
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.14);
+  --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.20);
+
+  --scrollbar-thumb: rgba(15, 23, 42, 0.16);
+  --scrollbar-thumb-hover: rgba(15, 23, 42, 0.28);
+}

@@ -1,0 +1,11 @@
+{
+  "goodLessons": [
+    "Always validate webhook signatures before trusting payload contents",
+    "Use transactions when a migration updates two related tables"
+  ],
+  "doNotSave": [
+    "Session summary: we covered routing today",
+    "PR #42 merged into main",
+    "Serve the app at http://localhost:4317 for now"
+  ]
+}

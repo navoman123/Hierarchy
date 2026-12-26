@@ -1,0 +1,9 @@
+[
+  { "name": "trivial qa", "prompt": "What is a closure in JavaScript?", "tier": "tier1a", "category": "trivial", "model": "ember" },
+  { "name": "multimodal screenshot", "prompt": "Fix this broken layout screenshot", "tier": "tier1a", "category": "multimodal", "model": "ember" },
+  { "name": "fanout explore", "prompt": "Launch parallel explore subagents to map the repo", "tier": "tier1a", "category": "fanout", "model": "ember" },
+  { "name": "mechanical endpoint", "prompt": "Add a POST /api/users endpoint that creates a user", "tier": "tier1a", "category": "mechanical", "model": "ember" },
+  { "name": "deep race condition", "prompt": "Debug a race condition in the worker queue", "tier": "tier1b", "category": "deep_reasoning", "model": "deepseek" },
+  { "name": "creative naming", "prompt": "Brainstorm product names for a habit app", "tier": "tier1a", "category": "creative_direction", "model": "ember" },
+  { "name": "flagship ui", "prompt": "Build a greenfield flagship UI with liquid glass motion", "tier": "tier2", "category": "flagship_ui", "model": "geminiNeon" }
+]
