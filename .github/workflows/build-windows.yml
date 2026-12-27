@@ -1,0 +1,63 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install production dependencies
+        run: npm ci --omit=dev
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup --no-progress -y
+          }
+
+      - name: Build Windows EXE & portable ZIP
+        shell: pwsh
+        run: .\windows\build_windows.ps1
+
+      - name: Smoke-test bundled runtime & server health
+        shell: pwsh
+        run: |
+          .\dist\win-stage\runtime\node.exe -v
+          .\dist\win-stage\runtime\node.exe .\dist\win-stage\app\scripts\doctor.js; $true
+          if (-not (Test-Path ".\dist\win-stage\Hierarchy.exe")) { throw "Hierarchy.exe missing!" }
+          $env:HIERARCHY_DISABLE_AUTO_DREAM = "1"
+          $env:HIERARCHY_PORT = "4399"
+          $proc = Start-Process -FilePath ".\dist\win-stage\runtime\node.exe" -ArgumentList ".\dist\win-stage\app\server\index.js" -PassThru -WindowStyle Hidden
+          try {
+            $ok = $false
+            for ($i = 0; $i -lt 30; $i++) {
+              try {
+                $resp = Invoke-RestMethod -Uri "http://127.0.0.1:4399/api/v1/health" -TimeoutSec 2
+                if ($resp.ok -eq $true) { $ok = $true; break }
+              } catch { Start-Sleep -Milliseconds 300 }
+            }
+            if (-not $ok) { throw "Bundled server failed /api/v1/health smoke test!" }
+            Write-Host "Server smoke test PASSED!"
+          } finally {
+            if ($proc -and -not $proc.HasExited) { Stop-Process -Id $proc.Id -Force }
+          }
+          Get-ChildItem .\dist -File | Format-Table Name, Length
+
+      - name: Upload Windows Installer & Portable ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: Hierarchy-Windows-x64
+          path: |
+            dist/Hierarchy-Setup-*.exe
+            dist/Hierarchy-*-win-x64-portable.zip
+          retention-days: 30
