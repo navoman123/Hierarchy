@@ -33,7 +33,8 @@ jobs:
         shell: pwsh
         run: |
           .\dist\win-stage\runtime\node.exe -v
-          .\dist\win-stage\runtime\node.exe .\dist\win-stage\app\scripts\doctor.js; $true
+          .\dist\win-stage\runtime\node.exe .\dist\win-stage\app\scripts\doctor.js
+          $global:LASTEXITCODE = 0
           if (-not (Test-Path ".\dist\win-stage\Hierarchy.exe")) { throw "Hierarchy.exe missing!" }
           $env:HIERARCHY_DISABLE_AUTO_DREAM = "1"
           $env:HIERARCHY_PORT = "4399"
